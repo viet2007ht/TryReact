@@ -1,0 +1,280 @@
+/* ─── Floating pill wrapper ─────────────────────────────────────────────── */
+.nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    width: calc(100% - 40px);
+    max-width: 900px;
+    transition: top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Glass pill shell ───────────────────────────────────────────────────── */
+.inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 20px;
+    gap: 8px;
+
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background: rgba(255, 255, 255, 0.10);
+
+    /*
+     * The outer shadow doubles as a contrast guard on white pages:
+     * the ring around the pill keeps it visually distinct
+     * even when the page background is plain white.
+     */
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 4px 24px rgba(0, 0, 0, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+
+    transition:
+        background 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scrolled .inner {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 8px 32px rgba(0, 0, 0, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* ─── Logo ───────────────────────────────────────────────────────────────── */
+.logoLink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logoImg {
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
+}
+
+.logoText {
+    font-size: 15px;
+    font-weight: 700;
+    /* Dark enough to be readable on white; still looks great on dark/blue */
+    color: #1e293b;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+/* On a dark hero, invert to white */
+.nav:not(.scrolled) .logoText {
+    color: #aaaaaa;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+.scrolled .logoText {
+    color: #1d4ed8;
+    text-shadow: none;
+}
+
+/* ─── Desktop nav links ──────────────────────────────────────────────────── */
+.links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    justify-content: center;
+}
+
+.link {
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: background 0.18s, color 0.18s;
+    white-space: nowrap;
+
+    /* Readable on white (dark hero uses override below) */
+    color: #1e293b;
+}
+
+.nav:not(.scrolled) .link {
+    color: rgba(128, 128, 128, 0.90);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.20);
+}
+
+.nav:not(.scrolled) .link:hover {
+    background: rgba(168, 168, 168, 0.15);
+    color: #aaaaaa;
+    text-shadow: none;
+}
+
+.scrolled .link {
+    color: #374151;
+    text-shadow: none;
+}
+
+.scrolled .link:hover {
+    background: rgba(37, 99, 235, 0.08);
+    color: #1d4ed8;
+}
+
+/* ─── Auth slot ──────────────────────────────────────────────────────────── */
+.authSlot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* ─── Mobile hamburger ───────────────────────────────────────────────────── */
+.mobileToggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background 0.18s, color 0.18s;
+
+    color: #1e293b;
+}
+
+.nav:not(.scrolled) .mobileToggle {
+    color: rgba(128, 128, 128, 0.90);
+}
+
+.nav:not(.scrolled) .mobileToggle:hover {
+    background: rgba(128, 128, 128, 0.15);
+    color: #aaaaaa;
+}
+
+.scrolled .mobileToggle {
+    color: #374151;
+}
+
+.scrolled .mobileToggle:hover {
+    background: rgba(37, 99, 235, 0.08);
+    color: #1d4ed8;
+}
+
+/* ─── Mobile dropdown ────────────────────────────────────────────────────── */
+.mobileMenu {
+    margin-top: 10px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 8px 32px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+
+    /* Slide down animation */
+    transform-origin: top center;
+    animation: menuSlideDown 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.mobileMenuClosing {
+    animation: menuSlideUp 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes menuSlideDown {
+    from {
+        opacity: 0;
+        transform: scaleY(0.88) translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+    }
+}
+
+@keyframes menuSlideUp {
+    from {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scaleY(0.88) translateY(-8px);
+    }
+}
+
+.scrolled .mobileMenu {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(0, 0, 0, 0.07);
+}
+
+.mobileLink {
+    display: block;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+
+    color: #1e293b;
+}
+
+.nav:not(.scrolled) .mobileLink {
+    color: rgba(128, 128, 128, 0.90);
+}
+
+.nav:not(.scrolled) .mobileLink:hover {
+    background: rgba(128, 128, 128, 0.12);
+    color: #aaaaaa;
+}
+
+.scrolled .mobileLink {
+    color: #374151;
+}
+
+.scrolled .mobileLink:hover {
+    background: rgba(37, 99, 235, 0.07);
+    color: #1d4ed8;
+}
+
+.mobileAuthSlot {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 12px 16px;
+}
+
+.scrolled .mobileAuthSlot {
+    border-color: rgba(0, 0, 0, 0.07);
+}
+
+/* ─── Responsive: hide desktop links on mobile ───────────────────────────── */
+@media (max-width: 768px) {
+    .nav {
+        top: 12px;
+        width: calc(100% - 24px);
+    }
+
+    .links {
+        display: none;
+    }
+
+    .authSlot {
+        display: none;
+    }
+
+    .mobileToggle {
+        display: flex;
+    }
+}
