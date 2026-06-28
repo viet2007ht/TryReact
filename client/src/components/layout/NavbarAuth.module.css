@@ -1,0 +1,358 @@
+/* ─── Shared ─────────────────────────────────────────────────────────────── */
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.40);
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+}
+
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    text-align: left;
+}
+
+.username {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.2;
+    transition: color 0.2s;
+}
+
+.reputation {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+    transition: color 0.2s;
+}
+
+.starIcon {
+    color: #fbbf24;
+    flex-shrink: 0;
+}
+
+/* ─── Desktop — unauthenticated ──────────────────────────────────────────── */
+
+.desktopAuthButtons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.loginBtn {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    color: rgba(128, 128, 128, 0.90);
+    background: transparent;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+    white-space: nowrap;
+}
+
+.loginBtn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #666666;
+    border-color: rgba(255, 255, 255, 0.50);
+}
+
+.registerBtn {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    text-decoration: none;
+    border: none;
+    color: #1d4ed8;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: background 0.18s, box-shadow 0.18s;
+    white-space: nowrap;
+}
+
+.registerBtn:hover {
+    background: #fafafa;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+/* ─── Desktop — authenticated ────────────────────────────────────────────── */
+
+.desktopProfile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    padding: 4px 6px 4px 4px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background 0.18s, border-color 0.18s;
+}
+
+.desktopProfile:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ─── Desktop — loading skeleton ─────────────────────────────────────────── */
+
+.desktopLoading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ─── Desktop — error ────────────────────────────────────────────────────── */
+
+.desktopError {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ─── Scrolled overrides (applied via parent .scrolled selector in Navbar) ── */
+/*
+ * When the navbar parent has .scrolled, text flips to dark.
+ * We target via :global(.scrolled) since the parent class is in Navbar.module.css.
+ */
+
+:global(.scrolled) .loginBtn {
+    color: #374151;
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+:global(.scrolled) .loginBtn:hover {
+    background: rgba(37, 99, 235, 0.07);
+    color: #1d4ed8;
+    border-color: rgba(37, 99, 235, 0.20);
+}
+
+:global(.scrolled) .registerBtn {
+    color: #ffffff;
+    background: #2563eb;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.30);
+}
+
+:global(.scrolled) .registerBtn:hover {
+    background: #1d4ed8;
+}
+
+:global(.scrolled) .username {
+    color: #111827;
+}
+
+:global(.scrolled) .reputation {
+    color: #6b7280;
+}
+
+:global(.scrolled) .avatar {
+    border-color: rgba(37, 99, 235, 0.35);
+}
+
+:global(.scrolled) .desktopProfile {
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+:global(.scrolled) .desktopProfile:hover {
+    background: rgba(37, 99, 235, 0.07);
+    border-color: rgba(37, 99, 235, 0.18);
+}
+
+/* ─── Mobile — unauthenticated ───────────────────────────────────────────── */
+
+.mobileAuthButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0 2px;
+}
+
+.mobileLoginBtn {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    color: rgba(128, 128, 128, 0.90);
+    background: transparent;
+    transition: background 0.18s;
+}
+
+.mobileLoginBtn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.mobileRegisterBtn {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    text-decoration: none;
+    border: none;
+    color: #1d4ed8;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    transition: background 0.18s;
+}
+
+.mobileRegisterBtn:hover {
+    background: #fafafa;
+}
+
+:global(.scrolled) .mobileLoginBtn {
+    color: #374151;
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+:global(.scrolled) .mobileLoginBtn:hover {
+    background: rgba(37, 99, 235, 0.07);
+    color: #1d4ed8;
+}
+
+:global(.scrolled) .mobileRegisterBtn {
+    color: #ffffff;
+    background: #2563eb;
+}
+
+:global(.scrolled) .mobileRegisterBtn:hover {
+    background: #1d4ed8;
+}
+
+/* ─── Mobile — authenticated ─────────────────────────────────────────────── */
+
+.mobileProfile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 10px 4px;
+    border-radius: 14px;
+    transition: background 0.15s;
+}
+
+.mobileProfile:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.mobileProfile .avatar {
+    width: 40px;
+    height: 40px;
+}
+
+:global(.scrolled) .mobileProfile:hover {
+    background: rgba(37, 99, 235, 0.07);
+}
+
+/* ─── Mobile — loading ───────────────────────────────────────────────────── */
+
+.mobileLoading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+/* ─── Mobile — error ─────────────────────────────────────────────────────── */
+
+.mobileError {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+/* ─── Skeleton animation ─────────────────────────────────────────────────── */
+
+.skeletonAvatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    animation: shimmer 1.4s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.skeletonText {
+    width: 80px;
+    height: 14px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    animation: shimmer 1.4s ease-in-out infinite 0.2s;
+}
+
+:global(.scrolled) .skeletonAvatar {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+:global(.scrolled) .skeletonText {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* ─── Error shared ───────────────────────────────────────────────────────── */
+
+.errorText {
+    font-size: 12px;
+    color: rgba(255, 0, 0, 0.55);
+    white-space: nowrap;
+}
+
+:global(.scrolled) .errorText {
+    color: #9ca3af;
+}
+
+.retryBtn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: rgba(207, 8, 8, 0.75);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+}
+
+.retryBtn:hover {
+    background: rgba(255, 0, 0, 0.08);
+    color: #ff6666;
+}
+
+:global(.scrolled) .retryBtn {
+    border-color: rgba(0, 0, 0, 0.15);
+    color: #6b7280;
+}
+
+:global(.scrolled) .retryBtn:hover {
+    background: rgba(37, 99, 235, 0.07);
+    color: #1d4ed8;
+}

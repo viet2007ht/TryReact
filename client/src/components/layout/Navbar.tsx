@@ -1,12 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import styles from './Navbar.module.css';
+import { useAuth } from './useAuth';
+import { NavbarAuth } from './NavbarAuth';
 
 const Navbar: React.FC = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isClosing, setIsClosing] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    // Single auth check — result passed to both desktop + mobile slots
+    const { auth, retry } = useAuth();
 
     useEffect(() => {
         const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -74,8 +79,10 @@ const Navbar: React.FC = () => {
                     ))}
                 </div>
 
-                {/* Auth slot — Supabase injects here on desktop */}
-                <div className={styles.authSlot} id="auth-navbar-placeholder" />
+                {/* Auth slot — desktop */}
+                <div className={styles.authSlot}>
+                    <NavbarAuth auth={auth} retry={retry} variant="desktop" />
+                </div>
 
                 {/* Mobile hamburger */}
                 <button
@@ -107,11 +114,10 @@ const Navbar: React.FC = () => {
                         </a>
                     ))}
 
-                    {/* Auth slot — Supabase injects here on mobile */}
-                    <div
-                        className={styles.mobileAuthSlot}
-                        id="auth-navbar-mobile-placeholder"
-                    />
+                    {/* Auth slot — mobile */}
+                    <div className={styles.mobileAuthSlot}>
+                        <NavbarAuth auth={auth} retry={retry} variant="mobile" />
+                    </div>
                 </div>
             )}
         </nav>
