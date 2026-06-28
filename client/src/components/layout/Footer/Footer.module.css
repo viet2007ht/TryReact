@@ -1,0 +1,220 @@
+/* ─── Shell ──────────────────────────────────────────────────────────────── */
+
+.footer {
+    background-color: #0b1120;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #94a3b8;
+    width: 100%;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 32px 0;
+}
+
+/* ─── Main grid ──────────────────────────────────────────────────────────── */
+
+/*
+ * 4 columns: brand takes 1.6fr, each link column takes 1fr.
+ * Brand is wider because it holds logo + tagline + socials.
+ */
+.grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 48px 32px;
+    padding-bottom: 48px;
+}
+
+/* ─── Brand column ───────────────────────────────────────────────────────── */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.brandLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.brandLogo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    opacity: 0.90;
+    flex-shrink: 0;
+}
+
+.brandName {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.brandLink:hover .brandName {
+    color: #ffffff;
+}
+
+.tagline {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #64748b;
+    margin: 0;
+    max-width: 220px;
+}
+
+/* ─── Social icons ───────────────────────────────────────────────────────── */
+
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.socialIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #64748b;
+    text-decoration: none;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.socialIcon:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+}
+
+/* ─── Link columns ───────────────────────────────────────────────────────── */
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.columnHeading {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    margin: 0;
+}
+
+.linkList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13.5px;
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.18s;
+    line-height: 1.4;
+}
+
+.link:hover {
+    color: #cbd5e1;
+}
+
+.externalIcon {
+    opacity: 0.5;
+    flex-shrink: 0;
+    transition: opacity 0.18s, transform 0.18s;
+}
+
+.link:hover .externalIcon {
+    opacity: 0.9;
+    transform: translate(1px, -1px);
+}
+
+/* ─── Bottom bar ─────────────────────────────────────────────────────────── */
+
+.bottomBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 20px 0 24px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.copyright {
+    font-size: 12.5px;
+    color: #475569;
+    margin: 0;
+}
+
+.madeWith {
+    font-size: 12.5px;
+    color: #334155;
+    margin: 0;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+/* Tablet: 2-column grid, brand full width on top */
+@media (max-width: 860px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px 24px;
+    }
+
+    .brand {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .tagline {
+        max-width: 100%;
+    }
+}
+
+/* Mobile: single column stack */
+@media (max-width: 540px) {
+    .container {
+        padding: 48px 20px 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .brand {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .bottomBar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
