@@ -83,9 +83,9 @@ const COLUMNS = [
     {
         heading: 'Sản phẩm',
         links: [
-            { label: 'OpenEditz', href: 'https://app.vanvatcorp.com/', external: true },
+            { label: 'OpenEditz', href: 'https://app.vanvatcorp.com/double-clips', external: true },
             { label: 'OpenBooks', href: 'https://books.vanvatcorp.com/', external: true },
-            { label: 'Soprise', href: '#', external: false },
+            { label: 'Soprise', href: 'https://soprise.vanvatcorp.com/', external: true },
             { label: 'Dịch vụ', href: 'https://services.vanvatcorp.com/', external: true },
         ],
     },
@@ -109,10 +109,10 @@ const COLUMNS = [
 ] as const;
 
 const SOCIALS = [
-    { label: 'GitHub', href: '#', Icon: Github },
-    { label: 'Facebook', href: '#', Icon: Facebook },
-    { label: 'LinkedIn', href: '#', Icon: Linkedin },
-    { label: 'Twitter/X', href: '#', Icon: Twitter },
+    { label: 'GitHub', href: 'https://github.com/VanVatCorporation', Icon: Github },
+    { label: 'Facebook', href: 'https://www.facebook.com/vanvatcorp', Icon: Facebook },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/vanvatcorp', Icon: Linkedin },
+    { label: 'Twitter/X', href: 'https://twitter.com/vanvatcorp', Icon: Twitter },
 ] as const;
 
 /* ─── Component ──────────────────────────────────────────────────────────── */
