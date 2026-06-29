@@ -51,7 +51,7 @@ const Navbar: React.FC = () => {
         { name: 'Liên hệ', href: '#contact' },
     ];
 
-    const navClass = [styles.nav, isScrolled ? styles.scrolled : ''].join(' ');
+    const navClass = [styles.nav, isScrolled ? 'scrolled' : ''].join(' ');
 
     return (
         <nav id="main-nav" className={navClass}>
