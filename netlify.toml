@@ -17,21 +17,21 @@
 # If you run a separate Node/Express backend service in production (e.g., Render/Heroku),
 # uncomment and edit the rules below. This proxies API requests correctly
 # while passing the original Host header (X-Forwarded-Host) so your server knows the subdomain:
-#
-# [[redirects]]
-#   from = "https://admin.yourdomain.com/api/*"
-#   to = "https://your-api-domain.com/api/:splat"
-#   status = 200
-#   headers = { X-Forwarded-Host = "admin.yourdomain.com" }
-#
-# [[redirects]]
-#   from = "https://app.yourdomain.com/api/*"
-#   to = "https://your-api-domain.com/api/:splat"
-#   status = 200
-#   headers = { X-Forwarded-Host = "app.yourdomain.com" }
-#
-# [[redirects]]
-#   from = "/api/*"
-#   to = "https://your-api-domain.com/api/:splat"
-#   status = 200
+
+ [[redirects]]
+   from = "https://admin.yourdomain.com/api/*"
+   to = "https://your-api-domain.com/api/:splat"
+   status = 200
+   headers = { X-Forwarded-Host = "admin.yourdomain.com" }
+
+ [[redirects]]
+   from = "https://app.yourdomain.com/api/*"
+   to = "https://your-api-domain.com/api/:splat"
+   status = 200
+   headers = { X-Forwarded-Host = "app.yourdomain.com" }
+
+ [[redirects]]
+   from = "/api/*"
+   to = "https://your-api-domain.com/api/:splat"
+   status = 200
 
