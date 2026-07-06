@@ -3,7 +3,35 @@
   command = "npm run build"
   publish = "dist"
 
+# Single Page Application fallback:
+# Any incoming request (on any subdomain/main domain) resolves to index.html,
+# and the client-side code will dynamically render UI based on window.location.hostname.
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+# =========================================================================
+# PRODUCTION API ROUTING INSTRUCTIONS & TEMPLATE
+# =========================================================================
+# If you run a separate Node/Express backend service in production (e.g., Render/Heroku),
+# uncomment and edit the rules below. This proxies API requests correctly
+# while passing the original Host header (X-Forwarded-Host) so your server knows the subdomain:
+#
+# [[redirects]]
+#   from = "https://admin.yourdomain.com/api/*"
+#   to = "https://your-api-domain.com/api/:splat"
+#   status = 200
+#   headers = { X-Forwarded-Host = "admin.yourdomain.com" }
+#
+# [[redirects]]
+#   from = "https://app.yourdomain.com/api/*"
+#   to = "https://your-api-domain.com/api/:splat"
+#   status = 200
+#   headers = { X-Forwarded-Host = "app.yourdomain.com" }
+#
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://your-api-domain.com/api/:splat"
+#   status = 200
+
